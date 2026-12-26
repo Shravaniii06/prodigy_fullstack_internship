@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom & Basket | Online Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#" class="logo">bloom<span>&basket.</span></a>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#shop">Shop</a>
+    <a href="#orders">My Orders</a>
+  </nav>
+
+  <button id="cartButton" class="cart-button">
+    ♧ Cart <span id="cartCount">0</span>
+  </button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">THE LITTLE THINGS STORE</p>
+    <h1>Find your next<br><em>favorite thing.</em></h1>
+    <p>Thoughtfully picked essentials for your everyday life.</p>
+    <a href="#shop" class="hero-button">Explore Collection →</a>
+  </div>
+  <div class="hero-image"></div>
+</section>
+
+<section class="benefits">
+  <div>✦ &nbsp; Curated products</div>
+  <div>♡ &nbsp; Everyday essentials</div>
+  <div>↗ &nbsp; Easy checkout</div>
+  <div>✿ &nbsp; Made for you</div>
+</section>
+
+<main class="shop" id="shop">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">OUR COLLECTION</p>
+      <h2>Shop the little joys.</h2>
+      <p>Discover something lovely for every part of your day.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="categories" id="categories">
+      <button class="category active" data-category="All">All</button>
+      <button class="category" data-category="Fashion">Fashion</button>
+      <button class="category" data-category="Home">Home</button>
+      <button class="category" data-category="Electronics">Electronics</button>
+      <button class="category" data-category="Beauty">Beauty</button>
+    </div>
+
+    <div class="search-sort">
+      <input id="searchInput" type="search" placeholder="Search products...">
+      <select id="sortSelect">
+        <option value="">Sort by</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="name">Name: A to Z</option>
+        <option value="rating">Top Rated</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="productGrid" class="product-grid"></div>
+  <div id="productEmpty" class="empty hidden">
+    <h3>No products found</h3>
+    <p>Try another search or category.</p>
+  </div>
+</main>
+
+<section class="orders-section" id="orders">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR PURCHASES</p>
+      <h2>My order history.</h2>
+      <p>Enter the email used during checkout to see your orders.</p>
+    </div>
+  </div>
+
+  <form id="orderLookupForm" class="order-lookup">
+    <input type="email" id="orderEmail" placeholder="Your checkout email" required>
+    <button class="primary-button">Find Orders</button>
+  </form>
+  <div id="orderHistory" class="order-history"></div>
+</section>
+
+<footer>
+  <a href="#" class="logo">bloom<span>&basket.</span></a>
+  <p>Little joys, delivered to your doorstep.</p>
+  <small>© 2026 Bloom & Basket. Demo store project.</small>
+</footer>
+
+<!-- Cart Drawer -->
+<div id="cartOverlay" class="overlay hidden">
+  <aside class="cart-drawer">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow">YOUR BAG</p>
+        <h2>Shopping cart</h2>
+      </div>
+      <button id="closeCart" class="close-button">×</button>
+    </div>
+
+    <div id="cartItems" class="cart-items"></div>
+
+    <div class="cart-bottom">
+      <div class="total-row">
+        <span>Subtotal</span>
+        <strong id="cartTotal">₹0</strong>
+      </div>
+      <p class="shipping-note">Shipping calculated at checkout.</p>
+      <button id="checkoutButton" class="primary-button full-button">
+        Proceed to Checkout →
+      </button>
+    </div>
+  </aside>
+</div>
+
+<!-- Checkout Modal -->
+<div id="checkoutModal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close-button modal-close" id="closeCheckout">×</button>
+    <p class="eyebrow">ALMOST YOURS</p>
+    <h2>Complete your order.</h2>
+    <p class="modal-subtitle">Fill in your delivery details below.</p>
+
+    <form id="checkoutForm">
+      <label>Full Name</label>
+      <input id="customerName" required placeholder="Your name">
+
+      <label>Email Address</label>
+      <input id="customerEmail" type="email" required placeholder="you@example.com">
+
+      <label>Phone Number</label>
+      <input id="customerPhone" type="tel" required placeholder="+91 9876543210">
+
+      <label>Delivery Address</label>
+      <textarea id="customerAddress" required placeholder="House no., street, city, PIN code"></textarea>
+
+      <div class="payment-box">
+        <span>Payment Method</span>
+        <strong>Cash on Delivery</strong>
+        <small>Pay when your order arrives.</small>
+      </div>
+
+      <div class="total-row checkout-total">
+        <span>Order total</span>
+        <strong id="checkoutTotal">₹0</strong>
+      </div>
+
+      <button id="placeOrderButton" class="primary-button full-button">
+        Place My Order →
+      </button>
+      <p id="checkoutMessage" class="message"></p>
+    </form>
+  </div>
+</div>
+
+<!-- Product Details -->
+<div id="productModal" class="modal hidden">
+  <div class="modal-card product-detail-card">
+    <button class="close-button modal-close" id="closeProduct">×</button>
+    <div id="productDetails"></div>
+  </div>
+</div>
+
+<!-- Success Message -->
+<div id="successModal" class="modal hidden">
+  <div class="modal-card success-card">
+    <div class="success-icon">✓</div>
+    <p class="eyebrow">ORDER CONFIRMED</p>
+    <h2>Thank you for shopping!</h2>
+    <p>Your order has been placed successfully.</p>
+    <h3 id="orderNumber"></h3>
+    <button id="continueShopping" class="primary-button full-button">
+      Continue Shopping
+    </button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

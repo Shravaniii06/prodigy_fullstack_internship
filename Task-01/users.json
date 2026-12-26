@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": "1798297955854",
+      "name": "shravani",
+      "email": "shravani@gmail.com",
+      "password": "$2a$12$j0uK61pg9uNKztO9SVhpMeeLZgu79VBlfeav5e95XJH7gvas4vnp2",
+      "role": "user"
+    }
+  ]
+}

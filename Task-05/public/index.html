@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Socially — Share Your Story</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-art">
+      <div class="art-content">
+        <span class="art-logo">✳ socially.</span>
+        <h1>Your life.<br>Your moments.<br><em>Your story.</em></h1>
+        <p>A little space to share the things that make you, you.</p>
+        <div class="art-decoration">✿ &nbsp; ✦ &nbsp; ❀</div>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-box">
+        <div class="mobile-logo">✳ socially.</div>
+        <p class="eyebrow">WELCOME TO YOUR COMMUNITY</p>
+        <h2 id="authTitle">Hello again.</h2>
+        <p class="muted" id="authSubtitle">Sign in to see what's happening.</p>
+
+        <form id="authForm">
+          <div id="nameField" class="hidden">
+            <label>Full name</label>
+            <input id="nameInput" maxlength="40" placeholder="Your name">
+          </div>
+
+          <label>Username</label>
+          <input id="authUsername" maxlength="20" placeholder="e.g. shravani_06" required>
+
+          <label>Password</label>
+          <input id="authPassword" type="password" minlength="6" placeholder="At least 6 characters" required>
+
+          <button class="primary-btn" id="authSubmit" type="submit">Sign in <span>→</span></button>
+          <p class="error" id="authError"></p>
+        </form>
+
+        <p class="switch-auth" id="switchAuth">
+          New here? <button type="button" id="switchBtn">Create an account</button>
+        </p>
+        <p class="auth-note">Connect. Share. Be yourself.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="app hidden" id="app">
+    <aside class="sidebar">
+      <div class="logo">✳ socially<span>.</span></div>
+
+      <nav>
+        <button class="nav-btn active" data-page="feed">⌂ <span>Home Feed</span></button>
+        <button class="nav-btn" data-page="explore">⌕ <span>Explore People</span></button>
+        <button class="nav-btn" data-page="profile">◎ <span>My Profile</span></button>
+      </nav>
+
+      <button class="sidebar-create" id="sidebarCreate">＋ Create Post</button>
+
+      <div class="sidebar-bottom">
+        <div class="small-avatar" id="sidebarAvatar">S</div>
+        <div class="sidebar-user">
+          <strong id="sidebarName">User</strong>
+          <span id="sidebarUsername">@user</span>
+        </div>
+        <button id="logoutBtn" class="logout-btn" title="Logout">↗</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR DAILY DOSE OF CONNECTION</p>
+          <h1 id="pageTitle">Home Feed</h1>
+        </div>
+        <button class="mobile-create" id="mobileCreate">＋</button>
+      </header>
+
+      <section id="feedPage" class="page">
+        <div class="feed-layout">
+          <div class="feed-column">
+            <div class="stories-heading">
+              <h3>Little moments, big stories.</h3>
+              <span>COMMUNITY FEED</span>
+            </div>
+
+            <div class="create-card">
+              <div class="small-avatar" id="createAvatar">S</div>
+              <button id="createPrompt">What's happening in your world?</button>
+              <button class="quick-create" id="quickCreate">＋</button>
+            </div>
+
+            <div id="feedPosts" class="posts-list"></div>
+          </div>
+
+          <aside class="right-panel">
+            <div class="side-card">
+              <p class="eyebrow">A LITTLE REMINDER</p>
+              <h3>Be the reason someone smiles today. ♡</h3>
+              <p>Share kindness, celebrate others and keep your corner of the internet lovely.</p>
+            </div>
+
+            <div class="side-card community-card">
+              <p class="eyebrow">YOUR SPACE</p>
+              <div class="community-stat"><span>Posts shared</span><strong id="myPostCount">0</strong></div>
+              <div class="community-stat"><span>Followers</span><strong id="myFollowerCount">0</strong></div>
+              <div class="community-stat"><span>Following</span><strong id="myFollowingCount">0</strong></div>
+            </div>
+
+            <p class="copyright">© 2026 socially. Made for good moments.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="explorePage" class="page hidden">
+        <div class="explore-wrap">
+          <div class="search-box">
+            <span>⌕</span>
+            <input id="searchInput" placeholder="Search people by name or username...">
+          </div>
+          <h3 class="section-heading">Find your people</h3>
+          <div id="searchResults" class="people-grid">
+            <p class="muted">Search for people to discover their profiles.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="profilePage" class="page hidden">
+        <div id="profileContent"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="postModal">
+    <div class="modal">
+      <button class="close-btn" data-close="postModal">×</button>
+      <p class="eyebrow">SHARE A LITTLE MOMENT</p>
+      <h2>Create a post</h2>
+      <form id="postForm">
+        <label>Caption</label>
+        <textarea id="captionInput" maxlength="500" rows="4" placeholder="Write something lovely..."></textarea>
+        <label>Image URL <span class="optional">(optional)</span></label>
+        <input id="imageInput" type="url" placeholder="https://example.com/image.jpg">
+        <p class="muted tiny">Use a public image URL. You can also create a text-only post.</p>
+        <button class="primary-btn" type="submit">Share post <span>→</span></button>
+        <p class="error" id="postError"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="commentsModal">
+    <div class="modal">
+      <button class="close-btn" data-close="commentsModal">×</button>
+      <p class="eyebrow">COMMUNITY CONVERSATION</p>
+      <h2>Comments</h2>
+      <div id="commentsList" class="comments-list"></div>
+      <form id="commentForm" class="comment-form">
+        <input id="commentInput" maxlength="300" placeholder="Write a comment..." required>
+        <button type="submit">➤</button>
+      </form>
+      <p class="error" id="commentError"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

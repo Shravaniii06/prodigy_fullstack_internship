@@ -1,0 +1,13 @@
+
+{
+  "name": "task-03-local-store",
+  "version": "1.0.0",
+  "description": "Local Store E-commerce Website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

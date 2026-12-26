@@ -1,0 +1,13 @@
+
+{
+  "name": "task-05-socially",
+  "version": "1.0.0",
+  "description": "Social Media Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

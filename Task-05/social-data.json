@@ -1,0 +1,33 @@
+{
+  "users": [
+    {
+      "username": "shravani_123",
+      "name": "shravani",
+      "password": "qwerty123",
+      "bio": "Living my story ✨",
+      "avatar": "",
+      "followers": [],
+      "following": []
+    }
+  ],
+  "posts": [
+    {
+      "id": "d0970bfc44b1fe7b72988354",
+      "username": "shravani_123",
+      "caption": "lkjfjkdjfnsd,mmcs",
+      "image": "",
+      "createdAt": "2026-12-26T15:34:57.050Z",
+      "likes": [
+        "shravani_123"
+      ],
+      "comments": [
+        {
+          "id": "c771e648bd21c86b1699021c",
+          "username": "shravani_123",
+          "text": "cmdjkcsndkasl",
+          "createdAt": "2026-12-26T15:35:07.757Z"
+        }
+      ]
+    }
+  ]
+}

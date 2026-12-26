@@ -1,0 +1,15 @@
+
+{
+  "name": "prodigy-fullstack-internship",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix Task-01 && npm install --prefix Task-02 && npm install --prefix Task-03 && npm install --prefix Task-04 && npm install --prefix Task-05",
+    "start": "concurrently -n TASK-01,TASK-02,TASK-03,TASK-04,TASK-05 -c blue,green,yellow,magenta,cyan \"npm --prefix Task-01 start\" \"npm --prefix Task-02 start\" \"npm --prefix Task-03 start\" \"npm --prefix Task-04 start\" \"npm --prefix Task-05 start\"",
+    "open": "start chrome http://localhost:3001 http://localhost:3002 http://localhost:3003 http://localhost:3004 http://localhost:3005",
+    "start:all": "node start-all.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

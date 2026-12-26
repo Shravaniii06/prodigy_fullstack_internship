@@ -1,0 +1,10 @@
+{
+  "admins": [
+    {
+      "id": "admin-1",
+      "email": "admin@employee.com",
+      "password": "$2a$12$VnCMl1hQmm4kg253iWIRAubH90uasiHZd1Jub9z2IWtCm7ckkFcra"
+    }
+  ],
+  "employees": []
+}

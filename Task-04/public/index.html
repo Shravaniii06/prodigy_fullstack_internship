@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatter — Real Time Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="app-shell">
+    <section class="join-screen" id="joinScreen">
+      <div class="join-card">
+        <div class="brand-mark">✳</div>
+        <p class="eyebrow">YOUR SPACE TO CONNECT</p>
+        <h1>Say hello<span>.</span></h1>
+        <p class="subtext">Good conversations start with a simple hello.</p>
+
+        <form id="joinForm">
+          <label for="username">Your name</label>
+          <input id="username" type="text" maxlength="20" placeholder="Enter your name" required>
+
+          <label for="room">Choose a chat room</label>
+          <select id="room">
+            <option value="general"># General</option>
+            <option value="friends"># Friends</option>
+            <option value="tech"># Technology</option>
+            <option value="random"># Random</option>
+          </select>
+
+          <button type="submit" class="primary-btn">Join conversation <span>→</span></button>
+          <p class="error-message" id="joinError"></p>
+        </form>
+
+        <div class="join-footer">A little place for meaningful conversations.</div>
+      </div>
+    </section>
+
+    <section class="chat-screen hidden" id="chatScreen">
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-mark small">✳</div>
+          <span>chatter<span class="brand-dot">.</span></span>
+        </div>
+
+        <p class="side-heading">YOUR ROOMS</p>
+        <div class="room-list">
+          <button class="room-btn active" data-room="general"># <span>General</span></button>
+          <button class="room-btn" data-room="friends"># <span>Friends</span></button>
+          <button class="room-btn" data-room="tech"># <span>Technology</span></button>
+          <button class="room-btn" data-room="random"># <span>Random</span></button>
+        </div>
+
+        <div class="online-section">
+          <p class="side-heading">ONLINE MEMBERS <span id="onlineCount">0</span></p>
+          <div id="onlineUsers" class="online-users"></div>
+        </div>
+
+        <div class="profile-card">
+          <div class="avatar" id="profileAvatar">U</div>
+          <div class="profile-info">
+            <strong id="profileName">User</strong>
+            <span><i class="status-dot"></i> Online</span>
+          </div>
+          <button id="leaveBtn" class="leave-btn" title="Leave chat">↗</button>
+        </div>
+      </aside>
+
+      <section class="chat-main">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">CURRENT ROOM</p>
+            <h2 id="roomTitle"># General</h2>
+          </div>
+          <div class="header-status"><i class="status-dot"></i> Live chat</div>
+        </header>
+
+        <div class="messages-area" id="messagesArea">
+          <div class="welcome-message">
+            <div class="welcome-icon">✳</div>
+            <h3>Welcome to the conversation!</h3>
+            <p>Say hello and make someone's day.</p>
+          </div>
+          <div id="messages"></div>
+        </div>
+
+        <form id="messageForm" class="message-form">
+          <input id="messageInput" type="text" maxlength="1000" placeholder="Write a message..." autocomplete="off" required>
+          <button type="submit" aria-label="Send message">➤</button>
+        </form>
+        <p class="input-hint">Press Enter to send · Be kind to everyone</p>
+      </section>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

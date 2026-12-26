@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secure Auth | Welcome</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <section class="brand">
+      <div class="logo">✦</div>
+      <h1>SecureSpace</h1>
+      <p>Your digital identity, protected.</p>
+      <div class="illustration">🔐</div>
+      <small>SECURE • PRIVATE • SIMPLE</small>
+    </section>
+
+    <section class="panel">
+      <div id="authArea">
+        <div class="tabs">
+          <button id="loginTab" class="tab active">Login</button>
+          <button id="registerTab" class="tab">Sign Up</button>
+        </div>
+
+        <div class="heading">
+          <h2 id="formTitle">Welcome back!</h2>
+          <p id="formSubtitle">Login to continue to your account.</p>
+        </div>
+
+        <form id="authForm">
+          <div id="nameField" class="field hidden">
+            <label>Full name</label>
+            <input id="name" type="text" placeholder="Enter your name">
+          </div>
+
+          <div class="field">
+            <label>Email address</label>
+            <input id="email" type="email" placeholder="you@example.com" required>
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input id="password" type="password" placeholder="Minimum 8 characters" required>
+          </div>
+
+          <button class="submit" type="submit" id="submitBtn">Login →</button>
+          <p id="message"></p>
+        </form>
+      </div>
+
+      <div id="dashboard" class="hidden">
+        <div class="success-icon">✓</div>
+        <h2>You're logged in!</h2>
+        <p>Your protected dashboard is ready.</p>
+        <div class="profile">
+          <p><strong>Name:</strong> <span id="userName"></span></p>
+          <p><strong>Email:</strong> <span id="userEmail"></span></p>
+          <p><strong>Role:</strong> <span id="userRole"></span></p>
+        </div>
+        <button id="logoutBtn" class="submit">Logout</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
