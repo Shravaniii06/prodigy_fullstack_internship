@@ -1,11 +1,5 @@
 # 🚀 PRODIGY FULL STACK WEB DEVELOPMENT INTERNSHIP
 
-\<p align="center">   \<b>Five Projects | Full Stack Development | Practical Learning\</b> \</p>
-
-\<p align="center">   A collection of five web development projects completed as part of the Prodigy InfoTech Full Stack Web Development Internship. \</p>
-
----
-
 ## 👩‍💻 About This Repository
 
 This repository contains five individual full-stack web development tasks developed during my internship at **Prodigy InfoTech**.
@@ -150,5 +144,3 @@ GitHub: [@Shravaniii06](https://github.com/Shravaniii06)
 I would like to thank **Prodigy InfoTech** for providing this internship opportunity and helping me gain practical experience in full-stack web development.
 
 ---
-
-\<p align="center">   ⭐ Thank you for visiting my repository! \</p>
